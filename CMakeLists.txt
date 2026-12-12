@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.22)
+project(nane_plugin_hello LANGUAGES CXX)
+
+if(NOT EXISTS "${NANE_PLUGIN_SDK}/nane_plugin.h")
+    message(FATAL_ERROR "Set NANE_PLUGIN_SDK to the bin directory of your Nane engine")
+endif()
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/nane.plugin.json" manifest)
+string(JSON version GET "${manifest}" version)
+add_library(nane_plugin SHARED hello.cpp)
+target_include_directories(nane_plugin PRIVATE "${NANE_PLUGIN_SDK}")
+target_compile_definitions(nane_plugin PRIVATE HELLO_VERSION="${version}")
+target_compile_features(nane_plugin PRIVATE cxx_std_17)
