@@ -3,6 +3,9 @@
 A minimal Windows x64 project plugin for the Nane project plugin host (ABI 1).
 It logs a greeting at startup and leaves the scene untouched.
 
+- `v1.0.0` requires exactly Nane 0.1.5 and logs the same message in both hosts.
+- `v1.1.0` accepts Nane >=0.1.5 and <0.2.0 and identifies the editor or runtime in its greeting.
+
 In Launcher, select a project and open **Plugins**. In the editor use **File → Project plugins**.
 Choose **Hello** from the registry or enter `https://github.com/nan-engine/nane-plugin-hello`.
 Select a tag, add the package, build it and enable it. Restart the editor or start the game.

@@ -3,7 +3,8 @@
 namespace {
 int start(const NanePluginHost* host) {
     if (!host || host->abi != 1) return 0;
-    host->log("Hello from Nane " HELLO_VERSION);
+    host->log(host->editor ? "Hello " HELLO_VERSION " from the Nane editor"
+                           : "Hello " HELLO_VERSION " from the Nane runtime");
     return 1;
 }
 
